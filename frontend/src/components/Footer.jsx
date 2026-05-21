@@ -29,9 +29,11 @@ const Footer = () => {
           {/* Company Info */}
           <div className="lg:col-span-1">
             <div className="flex items-center space-x-3 mb-6">
-              <div className="w-10 h-10 bg-gradient-to-br from-cyan-500 to-teal-600 rounded-lg flex items-center justify-center">
-                <span className="text-white font-bold text-xl">W1</span>
-              </div>
+              <img 
+                src="https://customer-assets.emergentagent.com/job_unified-sectors-hub/artifacts/qzcsszw7_no%20bg%20logo%20wo.png" 
+                alt="World One Enterprise Logo" 
+                className="w-12 h-12 object-contain"
+              />
               <span className="text-xl font-bold text-white">
                 World One
               </span>
