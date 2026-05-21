@@ -71,6 +71,17 @@ const SectorDetailSection = ({ sector, index }) => {
             </div>
           </div>
         </div>
+
+        {/* Explore More Button */}
+        <div className="text-center mt-12">
+          <a
+            href={`/sector/${sector.id}`}
+            className="inline-flex items-center px-8 py-4 bg-cyan-600 hover:bg-cyan-700 text-white font-semibold rounded-lg transition-all duration-300 shadow-lg shadow-cyan-600/50 hover:shadow-cyan-600/70 group"
+          >
+            Explore More Details
+            <Icons.ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform duration-300" size={20} />
+          </a>
+        </div>
       </div>
     </div>
   );
