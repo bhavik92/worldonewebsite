@@ -29,34 +29,49 @@ const HeroSection = () => {
       id="home"
       className="relative min-h-screen flex items-center justify-center overflow-hidden"
     >
-      {/* Image Slider */}
+      {/* Image Slider with Ken-Burns zoom effect */}
       {HERO_IMAGES.map((image, index) => (
         <div
           key={index}
-          className={`absolute inset-0 w-full h-full bg-cover bg-center bg-no-repeat transition-opacity duration-[1500ms] ease-in-out ${
-            currentSlide === index ? 'opacity-100' : 'opacity-0'
+          className={`absolute inset-0 w-full h-full transition-opacity duration-[2000ms] ease-in-out ${
+            currentSlide === index ? 'opacity-100 z-[1]' : 'opacity-0 z-0'
           }`}
-          style={{ backgroundImage: `url("${image}")` }}
-        />
+        >
+          <div
+            className={`absolute inset-0 w-full h-full bg-cover bg-center bg-no-repeat ${
+              currentSlide === index ? 'animate-kenburns' : ''
+            }`}
+            style={{ backgroundImage: `url("${image}")` }}
+          />
+        </div>
       ))}
 
-      {/* Dark Gradient Overlays for text readability */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#0a1628]/80 via-[#0a1628]/60 to-[#0a1628]/90" />
-      <div className="absolute inset-0 bg-gradient-to-r from-[#0a1628]/70 via-transparent to-[#0a1628]/70" />
+      {/* Lighter overlay for better image visibility, with bottom-heavy gradient for text */}
+      <div className="absolute inset-0 bg-gradient-to-b from-[#0a1628]/40 via-[#0a1628]/20 to-[#0a1628]/80 z-[2]" />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#0a1628]/30 via-transparent to-[#0a1628]/30 z-[2]" />
 
       {/* Content */}
       <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <div className="animate-fadeInUp">
-          <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight drop-shadow-2xl">
+          <h1
+            className="text-5xl sm:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight"
+            style={{ textShadow: '0 4px 24px rgba(0, 0, 0, 0.8), 0 2px 8px rgba(0, 0, 0, 0.9)' }}
+          >
             World One{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-teal-500">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-teal-400">
               Enterprise
             </span>
           </h1>
-          <p className="text-xl sm:text-2xl text-slate-200 mb-8 max-w-3xl mx-auto leading-relaxed drop-shadow-lg">
+          <p
+            className="text-xl sm:text-2xl text-white mb-8 max-w-3xl mx-auto leading-relaxed font-medium"
+            style={{ textShadow: '0 2px 12px rgba(0, 0, 0, 0.9)' }}
+          >
             Pioneering the Future of Technology and Innovation
           </p>
-          <p className="text-lg text-slate-300 mb-12 max-w-2xl mx-auto drop-shadow-lg">
+          <p
+            className="text-lg text-slate-100 mb-12 max-w-2xl mx-auto"
+            style={{ textShadow: '0 2px 8px rgba(0, 0, 0, 0.9)' }}
+          >
             Delivering cutting-edge solutions across five critical sectors that shape the future of infrastructure, security, and sustainability
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
@@ -65,6 +80,7 @@ const HeroSection = () => {
                 document.getElementById('sectors')?.scrollIntoView({ behavior: 'smooth' })
               }
               className="bg-cyan-600 hover:bg-cyan-700 text-white px-8 py-6 text-lg transition-all duration-300 shadow-lg shadow-cyan-600/50 hover:shadow-cyan-600/70"
+              data-testid="hero-explore-sectors-btn"
             >
               Explore Our Sectors
             </Button>
@@ -73,7 +89,8 @@ const HeroSection = () => {
                 document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })
               }
               variant="outline"
-              className="border-cyan-400 text-cyan-300 hover:bg-cyan-600/20 hover:text-white bg-[#0a1628]/40 backdrop-blur-sm px-8 py-6 text-lg transition-all duration-300"
+              className="border-cyan-300 text-white hover:bg-cyan-600/30 hover:text-white bg-[#0a1628]/50 backdrop-blur-md px-8 py-6 text-lg transition-all duration-300"
+              data-testid="hero-contact-btn"
             >
               Contact Us
             </Button>
@@ -87,10 +104,10 @@ const HeroSection = () => {
           <button
             key={index}
             onClick={() => setCurrentSlide(index)}
-            className={`h-2 rounded-full transition-all duration-300 ${
+            className={`h-2 rounded-full transition-all duration-500 ${
               currentSlide === index
-                ? 'w-10 bg-cyan-400'
-                : 'w-2 bg-slate-400/50 hover:bg-slate-300'
+                ? 'w-12 bg-cyan-400 shadow-lg shadow-cyan-400/50'
+                : 'w-2 bg-white/50 hover:bg-white/80'
             }`}
             aria-label={`Go to slide ${index + 1}`}
             data-testid={`hero-slide-indicator-${index}`}
@@ -103,6 +120,7 @@ const HeroSection = () => {
         onClick={scrollToNext}
         className="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-cyan-400 animate-pulse-slow cursor-pointer hover:text-cyan-300 transition-colors duration-300 z-10"
         aria-label="Scroll down"
+        data-testid="hero-scroll-down-btn"
       >
         <ChevronDown size={40} />
       </button>
