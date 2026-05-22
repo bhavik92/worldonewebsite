@@ -3,22 +3,37 @@ import { brochures } from '../data/mock';
 import { Download, FileText, ChevronRight } from 'lucide-react';
 import { Button } from './ui/button';
 import { useToast } from '../hooks/use-toast';
+import axios from 'axios';
+
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+const API = `${BACKEND_URL}/api`;
 
 const BrochuresSection = () => {
   const { toast } = useToast();
   const [downloading, setDownloading] = useState(null);
 
-  const handleDownload = (brochure) => {
+  const handleDownload = async (brochure) => {
     setDownloading(brochure.id);
-    
-    // Mock download simulation
-    setTimeout(() => {
+
+    try {
+      await axios.post(`${API}/brochure/download`, {
+        brochure_id: brochure.id,
+        brochure_title: brochure.title,
+      });
       toast({
         title: 'Download Started',
         description: `Downloading ${brochure.title}...`,
       });
+    } catch (error) {
+      const detail = error?.response?.data?.detail;
+      toast({
+        title: 'Download Tracking Failed',
+        description: typeof detail === 'string' ? detail : 'Your download is starting anyway.',
+        variant: 'destructive',
+      });
+    } finally {
       setDownloading(null);
-    }, 1000);
+    }
   };
 
   return (

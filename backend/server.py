@@ -14,6 +14,9 @@ from datetime import datetime, timezone
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
 
+# Import feature routes AFTER loading env vars (routes.py reads MONGO_URL at import time)
+from routes import router as feature_router
+
 # MongoDB connection
 mongo_url = os.environ['MONGO_URL']
 client = AsyncIOMotorClient(mongo_url)
@@ -65,6 +68,9 @@ async def get_status_checks():
             check['timestamp'] = datetime.fromisoformat(check['timestamp'])
     
     return status_checks
+
+# Include the feature routes (contact, brochure)
+api_router.include_router(feature_router)
 
 # Include the router in the main app
 app.include_router(api_router)

@@ -5,6 +5,10 @@ import { Textarea } from './ui/textarea';
 import { useToast } from '../hooks/use-toast';
 import { Mail, Phone, MapPin, Send, Linkedin, Twitter } from 'lucide-react';
 import { contactInfo } from '../data/mock';
+import axios from 'axios';
+
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+const API = `${BACKEND_URL}/api`;
 
 const ContactSection = () => {
   const { toast } = useToast();
@@ -22,12 +26,12 @@ const ContactSection = () => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
 
-    // Mock form submission
-    setTimeout(() => {
+    try {
+      await axios.post(`${API}/contact`, formData);
       toast({
         title: 'Message Sent Successfully!',
         description: 'We will get back to you within 24 hours.',
@@ -40,8 +44,16 @@ const ContactSection = () => {
         subject: '',
         message: ''
       });
+    } catch (error) {
+      const detail = error?.response?.data?.detail;
+      toast({
+        title: 'Failed to Send Message',
+        description: typeof detail === 'string' ? detail : 'Please try again later.',
+        variant: 'destructive',
+      });
+    } finally {
       setIsSubmitting(false);
-    }, 1500);
+    }
   };
 
   return (
