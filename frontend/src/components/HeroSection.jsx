@@ -1,8 +1,25 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { Button } from '../components/ui/button';
 
+const HERO_IMAGES = [
+  'https://customer-assets.emergentagent.com/job_unified-sectors-hub/artifacts/hvtj9xx8_Gemini_Generated_Image_8s1um68s1um68s1u.png',
+  'https://customer-assets.emergentagent.com/job_unified-sectors-hub/artifacts/pnuct6dh_WhatsApp%20Image%202026-05-22%20at%2023.46.54.jpeg',
+];
+
+const SLIDE_INTERVAL = 5000; // 5 seconds
+
 const HeroSection = () => {
+  const [currentSlide, setCurrentSlide] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % HERO_IMAGES.length);
+    }, SLIDE_INTERVAL);
+
+    return () => clearInterval(interval);
+  }, []);
+
   const scrollToNext = () => {
     document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' });
   };
@@ -12,16 +29,18 @@ const HeroSection = () => {
       id="home"
       className="relative min-h-screen flex items-center justify-center overflow-hidden"
     >
-      {/* Background Image */}
-      <div
-        className="absolute inset-0 w-full h-full bg-cover bg-center bg-no-repeat"
-        style={{
-          backgroundImage:
-            'url("https://customer-assets.emergentagent.com/job_unified-sectors-hub/artifacts/hvtj9xx8_Gemini_Generated_Image_8s1um68s1um68s1u.png")',
-        }}
-      />
+      {/* Image Slider */}
+      {HERO_IMAGES.map((image, index) => (
+        <div
+          key={index}
+          className={`absolute inset-0 w-full h-full bg-cover bg-center bg-no-repeat transition-opacity duration-[1500ms] ease-in-out ${
+            currentSlide === index ? 'opacity-100' : 'opacity-0'
+          }`}
+          style={{ backgroundImage: `url("${image}")` }}
+        />
+      ))}
 
-      {/* Dark Gradient Overlay for text readability */}
+      {/* Dark Gradient Overlays for text readability */}
       <div className="absolute inset-0 bg-gradient-to-b from-[#0a1628]/80 via-[#0a1628]/60 to-[#0a1628]/90" />
       <div className="absolute inset-0 bg-gradient-to-r from-[#0a1628]/70 via-transparent to-[#0a1628]/70" />
 
@@ -60,6 +79,23 @@ const HeroSection = () => {
             </Button>
           </div>
         </div>
+      </div>
+
+      {/* Slide Indicators */}
+      <div className="absolute bottom-24 left-1/2 transform -translate-x-1/2 flex space-x-3 z-10">
+        {HERO_IMAGES.map((_, index) => (
+          <button
+            key={index}
+            onClick={() => setCurrentSlide(index)}
+            className={`h-2 rounded-full transition-all duration-300 ${
+              currentSlide === index
+                ? 'w-10 bg-cyan-400'
+                : 'w-2 bg-slate-400/50 hover:bg-slate-300'
+            }`}
+            aria-label={`Go to slide ${index + 1}`}
+            data-testid={`hero-slide-indicator-${index}`}
+          />
+        ))}
       </div>
 
       {/* Scroll Indicator */}
