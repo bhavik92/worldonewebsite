@@ -1,29 +1,74 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { Button } from '../components/ui/button';
 
-const HERO_IMAGES = [
-  'https://customer-assets.emergentagent.com/job_unified-sectors-hub/artifacts/pnuct6dh_WhatsApp%20Image%202026-05-22%20at%2023.46.54.jpeg',
-  'https://customer-assets.emergentagent.com/job_unified-sectors-hub/artifacts/evd3ejn8_ChatGPT%20Image%20May%2023%2C%202026%2C%2001_33_07%20PM.png',
-  'https://customer-assets.emergentagent.com/job_unified-sectors-hub/artifacts/uffz2t6g_Gemini_Generated_Image_ws9c7mws9c7mws9c.png',
-  'https://customer-assets.emergentagent.com/job_unified-sectors-hub/artifacts/hvtj9xx8_Gemini_Generated_Image_8s1um68s1um68s1u.png',
-  'https://customer-assets.emergentagent.com/job_unified-sectors-hub/artifacts/lhuym3nb_ChatGPT%20Image%20May%2023%2C%202026%2C%2012_56_53%20AM.png',
-  'https://customer-assets.emergentagent.com/job_unified-sectors-hub/artifacts/vhiu62hg_WhatsApp%20Image%202026-05-23%20at%2012.50.42.jpeg',
-  'https://customer-assets.emergentagent.com/job_unified-sectors-hub/artifacts/brmslvzt_WhatsApp%20Image%202026-05-23%20at%2013.35.56.jpeg',
+const HERO_SLIDES = [
+  {
+    image: 'https://customer-assets.emergentagent.com/job_unified-sectors-hub/artifacts/pnuct6dh_WhatsApp%20Image%202026-05-22%20at%2023.46.54.jpeg',
+    sector: 'AI Data Centre',
+  },
+  {
+    image: 'https://customer-assets.emergentagent.com/job_unified-sectors-hub/artifacts/evd3ejn8_ChatGPT%20Image%20May%2023%2C%202026%2C%2001_33_07%20PM.png',
+    sector: 'Hypercube Data Centre',
+  },
+  {
+    image: 'https://customer-assets.emergentagent.com/job_unified-sectors-hub/artifacts/uffz2t6g_Gemini_Generated_Image_ws9c7mws9c7mws9c.png',
+    sector: 'Green Energy',
+  },
+  {
+    image: 'https://customer-assets.emergentagent.com/job_unified-sectors-hub/artifacts/hvtj9xx8_Gemini_Generated_Image_8s1um68s1um68s1u.png',
+    sector: 'AI Data Centre',
+  },
+  {
+    image: 'https://customer-assets.emergentagent.com/job_unified-sectors-hub/artifacts/lhuym3nb_ChatGPT%20Image%20May%2023%2C%202026%2C%2012_56_53%20AM.png',
+    sector: 'Surveillance System',
+  },
+  {
+    image: 'https://customer-assets.emergentagent.com/job_unified-sectors-hub/artifacts/vhiu62hg_WhatsApp%20Image%202026-05-23%20at%2012.50.42.jpeg',
+    sector: 'Green Energy',
+  },
+  {
+    image: 'https://customer-assets.emergentagent.com/job_unified-sectors-hub/artifacts/brmslvzt_WhatsApp%20Image%202026-05-23%20at%2013.35.56.jpeg',
+    sector: 'Tactical Defence',
+  },
 ];
 
 const SLIDE_INTERVAL = 5000; // 5 seconds
+const TYPING_SPEED = 70; // ms per character
 
 const HeroSection = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [typedText, setTypedText] = useState('');
+  const typingTimerRef = useRef(null);
 
+  // Auto-rotate slides
   useEffect(() => {
     const interval = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % HERO_IMAGES.length);
+      setCurrentSlide((prev) => (prev + 1) % HERO_SLIDES.length);
     }, SLIDE_INTERVAL);
-
     return () => clearInterval(interval);
   }, []);
+
+  // Typing effect — restarts every time currentSlide changes
+  useEffect(() => {
+    const fullText = HERO_SLIDES[currentSlide].sector;
+    setTypedText('');
+    let index = 0;
+
+    const typeNext = () => {
+      index += 1;
+      setTypedText(fullText.slice(0, index));
+      if (index < fullText.length) {
+        typingTimerRef.current = setTimeout(typeNext, TYPING_SPEED);
+      }
+    };
+
+    typingTimerRef.current = setTimeout(typeNext, TYPING_SPEED);
+
+    return () => {
+      if (typingTimerRef.current) clearTimeout(typingTimerRef.current);
+    };
+  }, [currentSlide]);
 
   const scrollToNext = () => {
     document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' });
@@ -35,7 +80,7 @@ const HeroSection = () => {
       className="relative min-h-screen flex items-center justify-center overflow-hidden"
     >
       {/* Image Slider with Ken-Burns zoom effect */}
-      {HERO_IMAGES.map((image, index) => (
+      {HERO_SLIDES.map((slide, index) => (
         <div
           key={index}
           className={`absolute inset-0 w-full h-full transition-opacity duration-[2000ms] ease-in-out ${
@@ -46,7 +91,7 @@ const HeroSection = () => {
             className={`absolute inset-0 w-full h-full bg-cover bg-center bg-no-repeat ${
               currentSlide === index ? 'animate-kenburns' : ''
             }`}
-            style={{ backgroundImage: `url("${image}")` }}
+            style={{ backgroundImage: `url("${slide.image}")` }}
           />
         </div>
       ))}
@@ -61,16 +106,18 @@ const HeroSection = () => {
           <h1
             className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-5 leading-tight"
             style={{ textShadow: '0 4px 24px rgba(0, 0, 0, 0.85), 0 2px 8px rgba(0, 0, 0, 0.95)' }}
+            data-testid="hero-title"
           >
             World One{' '}
             <span
-              className="text-amber-300"
+              className="text-amber-300 inline-block"
               style={{
                 textShadow:
                   '0 0 28px rgba(252, 211, 77, 0.65), 0 4px 24px rgba(0, 0, 0, 0.9), 0 2px 8px rgba(0, 0, 0, 0.95)',
               }}
             >
-              Enterprise
+              {typedText}
+              <span className="inline-block w-[3px] h-[0.9em] bg-amber-300 align-middle ml-1 animate-cursor-blink" />
             </span>
           </h1>
           <p
@@ -87,18 +134,14 @@ const HeroSection = () => {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <Button
-              onClick={() =>
-                document.getElementById('sectors')?.scrollIntoView({ behavior: 'smooth' })
-              }
+              onClick={() => document.getElementById('sectors')?.scrollIntoView({ behavior: 'smooth' })}
               className="bg-cyan-600 hover:bg-cyan-700 text-white px-8 py-6 text-lg transition-all duration-300 shadow-lg shadow-cyan-600/50 hover:shadow-cyan-600/70"
               data-testid="hero-explore-sectors-btn"
             >
               Explore Our Sectors
             </Button>
             <Button
-              onClick={() =>
-                document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })
-              }
+              onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
               variant="outline"
               className="border-cyan-300 text-white hover:bg-cyan-600/30 hover:text-white bg-[#0a1628]/50 backdrop-blur-md px-8 py-6 text-lg transition-all duration-300"
               data-testid="hero-contact-btn"
@@ -111,13 +154,13 @@ const HeroSection = () => {
 
       {/* Slide Indicators */}
       <div className="absolute bottom-24 left-1/2 transform -translate-x-1/2 flex space-x-3 z-10">
-        {HERO_IMAGES.map((_, index) => (
+        {HERO_SLIDES.map((_, index) => (
           <button
             key={index}
             onClick={() => setCurrentSlide(index)}
             className={`h-2 rounded-full transition-all duration-500 ${
               currentSlide === index
-                ? 'w-12 bg-cyan-400 shadow-lg shadow-cyan-400/50'
+                ? 'w-12 bg-amber-300 shadow-lg shadow-amber-300/50'
                 : 'w-2 bg-white/50 hover:bg-white/80'
             }`}
             aria-label={`Go to slide ${index + 1}`}
