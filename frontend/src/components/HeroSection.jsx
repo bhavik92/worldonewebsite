@@ -9,11 +9,11 @@ const HERO_SLIDES = [
   },
   {
     image: 'https://customer-assets.emergentagent.com/job_unified-sectors-hub/artifacts/evd3ejn8_ChatGPT%20Image%20May%2023%2C%202026%2C%2001_33_07%20PM.png',
-    sector: 'Hypercube Data Centre',
+    sector: 'Green Energy',
   },
   {
     image: 'https://customer-assets.emergentagent.com/job_unified-sectors-hub/artifacts/uffz2t6g_Gemini_Generated_Image_ws9c7mws9c7mws9c.png',
-    sector: 'Green Energy',
+    sector: 'Surveillance System',
   },
   {
     image: 'https://customer-assets.emergentagent.com/job_unified-sectors-hub/artifacts/hvtj9xx8_Gemini_Generated_Image_8s1um68s1um68s1u.png',
@@ -21,11 +21,11 @@ const HERO_SLIDES = [
   },
   {
     image: 'https://customer-assets.emergentagent.com/job_unified-sectors-hub/artifacts/lhuym3nb_ChatGPT%20Image%20May%2023%2C%202026%2C%2012_56_53%20AM.png',
-    sector: 'Surveillance System',
+    sector: 'Green Energy',
   },
   {
     image: 'https://customer-assets.emergentagent.com/job_unified-sectors-hub/artifacts/vhiu62hg_WhatsApp%20Image%202026-05-23%20at%2012.50.42.jpeg',
-    sector: 'Green Energy',
+    sector: 'Hypercube Data Centre',
   },
   {
     image: 'https://customer-assets.emergentagent.com/job_unified-sectors-hub/artifacts/brmslvzt_WhatsApp%20Image%202026-05-23%20at%2013.35.56.jpeg',
@@ -33,21 +33,35 @@ const HERO_SLIDES = [
   },
 ];
 
-const SLIDE_INTERVAL = 5000; // 5 seconds
-const TYPING_SPEED = 70; // ms per character
+const SLIDE_INTERVAL = 6500; // 6.5 seconds — gives enough time for image fade + typing + reading
+const TYPING_SPEED = 60; // ms per character
 
 const HeroSection = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [typedText, setTypedText] = useState('');
   const typingTimerRef = useRef(null);
+  const rotationTimerRef = useRef(null);
+
+  // Helper to (re)start the auto-rotation interval
+  const startAutoRotation = () => {
+    if (rotationTimerRef.current) clearInterval(rotationTimerRef.current);
+    rotationTimerRef.current = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, SLIDE_INTERVAL);
+  };
 
   // Auto-rotate slides
   useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % HERO_SLIDES.length);
-    }, SLIDE_INTERVAL);
-    return () => clearInterval(interval);
+    startAutoRotation();
+    return () => {
+      if (rotationTimerRef.current) clearInterval(rotationTimerRef.current);
+    };
   }, []);
+
+  const handleManualSlideChange = (index) => {
+    setCurrentSlide(index);
+    startAutoRotation(); // reset the 5s timer so the user sees the full slide
+  };
 
   // Typing effect — restarts every time currentSlide changes
   useEffect(() => {
@@ -63,7 +77,8 @@ const HeroSection = () => {
       }
     };
 
-    typingTimerRef.current = setTimeout(typeNext, TYPING_SPEED);
+    // Wait until the image fade is mostly done before typing starts (image fade = 700ms)
+    typingTimerRef.current = setTimeout(typeNext, 500);
 
     return () => {
       if (typingTimerRef.current) clearTimeout(typingTimerRef.current);
@@ -83,7 +98,7 @@ const HeroSection = () => {
       {HERO_SLIDES.map((slide, index) => (
         <div
           key={index}
-          className={`absolute inset-0 w-full h-full transition-opacity duration-[2000ms] ease-in-out ${
+          className={`absolute inset-0 w-full h-full transition-opacity duration-700 ease-in-out ${
             currentSlide === index ? 'opacity-100 z-[1]' : 'opacity-0 z-0'
           }`}
         >
@@ -157,7 +172,7 @@ const HeroSection = () => {
         {HERO_SLIDES.map((_, index) => (
           <button
             key={index}
-            onClick={() => setCurrentSlide(index)}
+            onClick={() => handleManualSlideChange(index)}
             className={`h-2 rounded-full transition-all duration-500 ${
               currentSlide === index
                 ? 'w-12 bg-amber-300 shadow-lg shadow-amber-300/50'
