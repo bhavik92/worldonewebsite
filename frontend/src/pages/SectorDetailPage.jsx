@@ -7,6 +7,15 @@ import * as Icons from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Toaster } from '../components/ui/sonner';
 
+// Sector-to-hero-image mapping (from the homepage slider)
+const SECTOR_HERO_IMAGES = {
+  'ai-datacenter': 'https://customer-assets.emergentagent.com/job_unified-sectors-hub/artifacts/hvtj9xx8_Gemini_Generated_Image_8s1um68s1um68s1u.png',
+  'surveillance': 'https://customer-assets.emergentagent.com/job_unified-sectors-hub/artifacts/uffz2t6g_Gemini_Generated_Image_ws9c7mws9c7mws9c.png',
+  'tactical-defence': 'https://customer-assets.emergentagent.com/job_unified-sectors-hub/artifacts/brmslvzt_WhatsApp%20Image%202026-05-23%20at%2013.35.56.jpeg',
+  'hypercube': 'https://customer-assets.emergentagent.com/job_unified-sectors-hub/artifacts/vhiu62hg_WhatsApp%20Image%202026-05-23%20at%2012.50.42.jpeg',
+  'green-energy': 'https://customer-assets.emergentagent.com/job_unified-sectors-hub/artifacts/lhuym3nb_ChatGPT%20Image%20May%2023%2C%202026%2C%2012_56_53%20AM.png',
+};
+
 const SectorDetailPage = () => {
   const { sectorId } = useParams();
   const navigate = useNavigate();
@@ -603,20 +612,42 @@ const SectorDetailPage = () => {
       <Header />
       
       <main>
-        {/* Hero Section */}
-        <section className="relative pt-32 pb-20 bg-gradient-to-b from-[#0a1628] via-[#0f172a] to-[#1e293b]">
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Hero Section with Sector Slider Image as Background */}
+        <section className="relative pt-32 pb-20 overflow-hidden">
+          {/* Background Image */}
+          <div
+            className="absolute inset-0 w-full h-full bg-cover bg-center bg-no-repeat"
+            style={{
+              backgroundImage: `url("${SECTOR_HERO_IMAGES[sector.id] || ''}")`,
+            }}
+          />
+          {/* Dark Gradient Overlay for text readability */}
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0a1628]/85 via-[#0a1628]/65 to-[#0a1628]/95" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0a1628]/60 via-transparent to-[#0a1628]/60" />
+
+          <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12">
               <div className="flex justify-center mb-6">
-                <div className="w-24 h-24 bg-gradient-to-br from-cyan-500/20 to-teal-600/20 rounded-2xl flex items-center justify-center">
-                  <SectorIcon className="text-cyan-400" size={48} />
+                <div className="w-24 h-24 bg-cyan-500/20 backdrop-blur-md border border-cyan-400/30 rounded-2xl flex items-center justify-center shadow-lg shadow-cyan-500/20">
+                  <SectorIcon className="text-cyan-300" size={48} />
                 </div>
               </div>
-              <h1 className="text-5xl sm:text-6xl font-bold text-white mb-4">
+              <h1
+                className="text-5xl sm:text-6xl font-bold text-white mb-4"
+                style={{ textShadow: '0 4px 24px rgba(0,0,0,0.85), 0 2px 8px rgba(0,0,0,0.95)' }}
+              >
                 {sector.title}
               </h1>
-              <p className="text-2xl text-cyan-400 mb-6">{sector.subtitle}</p>
-              <p className="text-xl text-slate-300 max-w-4xl mx-auto leading-relaxed">
+              <p
+                className="text-2xl text-amber-300 mb-6 font-semibold"
+                style={{ textShadow: '0 0 24px rgba(252,211,77,0.5), 0 2px 8px rgba(0,0,0,0.9)' }}
+              >
+                {sector.subtitle}
+              </p>
+              <p
+                className="text-xl text-slate-100 max-w-4xl mx-auto leading-relaxed"
+                style={{ textShadow: '0 2px 8px rgba(0,0,0,0.9)' }}
+              >
                 {details.overview.description}
               </p>
             </div>
@@ -626,7 +657,7 @@ const SectorDetailPage = () => {
               {details.overview.highlights.map((highlight, idx) => (
                 <div key={idx} className="glass-effect rounded-lg p-4 flex items-start space-x-3">
                   <Icons.CheckCircle className="text-cyan-400 flex-shrink-0 mt-1" size={20} />
-                  <span className="text-slate-300 text-sm">{highlight}</span>
+                  <span className="text-slate-100 text-sm">{highlight}</span>
                 </div>
               ))}
             </div>
