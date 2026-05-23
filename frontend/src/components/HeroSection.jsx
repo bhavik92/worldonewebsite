@@ -3,12 +3,12 @@ import { ChevronDown } from 'lucide-react';
 import { Button } from '../components/ui/button';
 
 const HERO_IMAGES = [
-  'https://customer-assets.emergentagent.com/job_unified-sectors-hub/artifacts/hvtj9xx8_Gemini_Generated_Image_8s1um68s1um68s1u.png',
   'https://customer-assets.emergentagent.com/job_unified-sectors-hub/artifacts/pnuct6dh_WhatsApp%20Image%202026-05-22%20at%2023.46.54.jpeg',
+  'https://customer-assets.emergentagent.com/job_unified-sectors-hub/artifacts/evd3ejn8_ChatGPT%20Image%20May%2023%2C%202026%2C%2001_33_07%20PM.png',
   'https://customer-assets.emergentagent.com/job_unified-sectors-hub/artifacts/uffz2t6g_Gemini_Generated_Image_ws9c7mws9c7mws9c.png',
+  'https://customer-assets.emergentagent.com/job_unified-sectors-hub/artifacts/hvtj9xx8_Gemini_Generated_Image_8s1um68s1um68s1u.png',
   'https://customer-assets.emergentagent.com/job_unified-sectors-hub/artifacts/lhuym3nb_ChatGPT%20Image%20May%2023%2C%202026%2C%2012_56_53%20AM.png',
   'https://customer-assets.emergentagent.com/job_unified-sectors-hub/artifacts/vhiu62hg_WhatsApp%20Image%202026-05-23%20at%2012.50.42.jpeg',
-  'https://customer-assets.emergentagent.com/job_unified-sectors-hub/artifacts/evd3ejn8_ChatGPT%20Image%20May%2023%2C%202026%2C%2001_33_07%20PM.png',
   'https://customer-assets.emergentagent.com/job_unified-sectors-hub/artifacts/brmslvzt_WhatsApp%20Image%202026-05-23%20at%2013.35.56.jpeg',
 ];
 
