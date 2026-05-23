@@ -56,25 +56,31 @@ const HeroSection = () => {
       <div className="absolute inset-0 bg-gradient-to-r from-[#0a1628]/30 via-transparent to-[#0a1628]/30 z-[2]" />
 
       {/* Content */}
-      <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8 text-center pt-32 sm:pt-40">
         <div className="animate-fadeInUp">
           <h1
-            className="text-5xl sm:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight"
-            style={{ textShadow: '0 4px 24px rgba(0, 0, 0, 0.8), 0 2px 8px rgba(0, 0, 0, 0.9)' }}
+            className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-5 leading-tight"
+            style={{ textShadow: '0 4px 24px rgba(0, 0, 0, 0.85), 0 2px 8px rgba(0, 0, 0, 0.95)' }}
           >
             World One{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-teal-400">
+            <span
+              className="text-amber-300"
+              style={{
+                textShadow:
+                  '0 0 28px rgba(252, 211, 77, 0.65), 0 4px 24px rgba(0, 0, 0, 0.9), 0 2px 8px rgba(0, 0, 0, 0.95)',
+              }}
+            >
               Enterprise
             </span>
           </h1>
           <p
-            className="text-xl sm:text-2xl text-white mb-8 max-w-3xl mx-auto leading-relaxed font-medium"
+            className="text-lg sm:text-xl text-white mb-6 max-w-3xl mx-auto leading-relaxed font-medium"
             style={{ textShadow: '0 2px 12px rgba(0, 0, 0, 0.9)' }}
           >
             Pioneering the Future of Technology and Innovation
           </p>
           <p
-            className="text-lg text-slate-100 mb-12 max-w-2xl mx-auto"
+            className="text-base text-slate-100 mb-10 max-w-2xl mx-auto"
             style={{ textShadow: '0 2px 8px rgba(0, 0, 0, 0.9)' }}
           >
             Delivering cutting-edge solutions across five critical sectors that shape the future of infrastructure, security, and sustainability
