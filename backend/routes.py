@@ -1,10 +1,12 @@
-from fastapi import APIRouter, HTTPException, Request
+from fastapi import APIRouter, HTTPException, Request, BackgroundTasks
 from typing import List, Optional
 from pydantic import BaseModel, Field, EmailStr, ConfigDict
 from datetime import datetime, timezone
 from motor.motor_asyncio import AsyncIOMotorClient
 import os
 import uuid
+
+from notifications import send_sales_email, send_sales_whatsapp
 
 router = APIRouter()
 
@@ -81,11 +83,18 @@ def _deserialize_from_mongo(doc: dict, datetime_fields: List[str]) -> dict:
 # ---------- Contact Endpoints ----------
 
 @router.post("/contact", response_model=ContactSubmission)
-async def create_contact_submission(contact: ContactSubmissionCreate):
-    """Submit a contact form inquiry."""
+async def create_contact_submission(contact: ContactSubmissionCreate, background_tasks: BackgroundTasks):
+    """Submit a contact form inquiry. Triggers email + WhatsApp alerts in the background."""
     contact_obj = ContactSubmission(**contact.model_dump())
     doc = _serialize_for_mongo(contact_obj.model_dump())
     await db.contact_submissions.insert_one(doc)
+
+    # Fire-and-forget notifications — failures are logged but never block the response
+    notification_payload = contact_obj.model_dump()
+    notification_payload["submitted_at"] = contact_obj.submitted_at.isoformat()
+    background_tasks.add_task(send_sales_email, notification_payload)
+    background_tasks.add_task(send_sales_whatsapp, notification_payload)
+
     return contact_obj
 
 
